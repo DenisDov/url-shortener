@@ -1,5 +1,7 @@
 # url-shortener
 
+**Live:** <https://url-shortener-kind-field-2317.fly.dev>
+
 A URL shortening service in Go: `POST` a long URL, get back a 7-character code, and `GET /{code}` redirects to the original. Links are stored in Postgres, hot codes are cached in Redis so the redirect path usually avoids the database, and clicks are counted asynchronously so counting never adds latency to a redirect.
 
 Optional per-link TTLs let a short link expire.
