@@ -6,6 +6,10 @@ Optional per-link TTLs let a short link expire.
 
 Runs locally on Docker Compose, and in production on Fly.io with Neon (Postgres) and Upstash (Redis) — see [Deployment](#deployment).
 
+<p align="center">
+  <img src="docs/web-ui.png" alt="The web UI: a long URL field, an expiry dropdown, a Shorten button, and the resulting short link with a Copy button" width="560">
+</p>
+
 ## Contents
 
 - [Quick start](#quick-start) — get the stack running in three commands
@@ -155,10 +159,6 @@ There is no authentication. `POST /api/v1/shorten` is rate limited to 20 request
 ## Web UI
 
 `GET /` serves a single page for shortening a URL and copying the result — a form, an expiry dropdown, and the short link. Beyond `POST /api/v1/shorten` it reads `GET /api/v1/version` to show the running build in the footer; there is no UI for lookup or stats.
-
-<p align="center">
-  <img src="docs/web-ui.png" alt="The web UI: a long URL field, an expiry dropdown, a Shorten button, and the resulting short link with a Copy button" width="560">
-</p>
 
 It is plain HTML, CSS, and JavaScript in `web/static/`, embedded into the binary with `go:embed` and served on the same origin as the API, so there is no build step, no asset directory to deploy, and no CORS configuration. Editing the files requires a rebuild — `make dev` picks that up automatically.
 
